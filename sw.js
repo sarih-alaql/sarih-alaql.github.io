@@ -1,6 +1,6 @@
 /* العمل دون إنترنت. القاعدة: الجديد من الشبكة أولًا، فإن غابت أو أبطأت فالمحفوظ.
    فلا يلزم تغيير شيء هنا عند تحديث الموقع. */
-const C='sarih-7';
+const C='sarih-8';
 const CORE=['/','/about/','/reading/','/taht-al-raghwa/','/taht-al-raghwa/map/','/taht-al-raghwa/mukhtasar/','/taht-al-raghwa/pillars/','/taht-al-raghwa/churnings/','/taht-al-raghwa/matn/','/en/','/en/about/','/en/reading/','/en/taht-al-raghwa/','/en/taht-al-raghwa/map/','/en/taht-al-raghwa/mukhtasar/','/en/taht-al-raghwa/pillars/','/en/taht-al-raghwa/churnings/','/en/taht-al-raghwa/matn/','/assets/site.css','/assets/site.js','/assets/app.js','/assets/map.js','/data/taht-al-raghwa.js','/data/taht-al-raghwa.en.js','/assets/qr-map.svg','/assets/qr-map-en.svg','/assets/qr-mukhtasar.svg','/assets/qr-mukhtasar-en.svg','/assets/qr-matn.svg','/assets/qr-dalil.svg','/assets/qr-dalil-en.svg',
 '/assets/fonts/amiri-regular.woff2','/assets/fonts/amiri-bold.woff2','/assets/fonts/amiri-quran.woff2','/assets/icon.svg','/assets/icon-192.png','/manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'no-cache'}))))))});
