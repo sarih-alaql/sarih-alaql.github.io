@@ -188,6 +188,8 @@ html[lang=en] .net text{font-size:18px}
 }
 @media print{.tabs{display:none!important}}
 @media(max-width:800px){html[lang=en] header{font-size:16.5px}html[lang=en] header .w{gap:0 11px}html[lang=en] header a,html[lang=en] header button{min-width:0;padding-inline:0}}
+/* دليل القارئ */
+.hg{display:flex;justify-content:space-between;align-items:center;gap:12px}.gd{flex:none;text-align:center;font-size:16px;line-height:1.4;color:var(--ac);font-weight:700;text-decoration:none}.gd img{display:block;margin:0 auto;background:#fff}@media print{.gd{display:none}}
 /* الخارطتان، وأول المتن */
 .kmw{padding-block:14px 56px}.kmz{min-height:44px;color:var(--ac);font-weight:700}.kmb{overflow-x:auto;border-radius:6px;cursor:zoom-in}.km{display:block;width:100%;height:auto}.km text{white-space:pre;font-family:inherit}.kmb.big{cursor:zoom-out;margin-inline:-20px;border-radius:0}.kmb.big .km{width:max(1500px,130%)}
 .mtn{font-size:1.3em;line-height:2.05;-webkit-mask-image:linear-gradient(#000 40%,transparent 106%);mask-image:linear-gradient(#000 40%,transparent 106%)}html[lang=en] .mtn{font-size:1.1em;line-height:1.75}.mtn p:last-child{margin:0}
