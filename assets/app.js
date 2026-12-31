@@ -28,7 +28,7 @@ function link(x){return'<a href="'+esc(safe(x.u))+'"><b>'+esc(x.t)+'</b> <span>'
 function reading(){
   var c=document.getElementById('cont'),s=document.getElementById('sav');if(!c||!s)return;
   var l=get('last',null),a=list();if(l&&String(l.k)[0]==='/')l=null;
-  c.innerHTML=l?link(l):'<p>'+(EN?"You have not opened a question yet.":"لم تفتح مسألة بعد.")+' <a class="go" href="'+HOME+'taht-al-raghwa/map/">'+(EN?"Enter the map":"ادخل الخارطة")+'</a></p>';
+  c.innerHTML=l?link(l):'<p>'+(EN?"You have not opened a question yet.":"لم تفتح مسألة بعد.")+' <a class="go" href="'+HOME+'#projects">'+(EN?"Open a map":"افتح خارطة")+'</a></p>';
   s.innerHTML=a.length?a.map(function(x){return'<li>'+link(x)+'<button data-del="'+esc(x.k)+'" aria-label="'+esc((EN?'Remove: ':'أزل: ')+x.t)+'">'+(EN?'Remove':'أزل')+'</button></li>'}).join(''):'<li><p>'+(EN?"Open a question on the map and press “Save this question,” and you will find it here.":"افتح مسألة في الخارطة واضغط «احفظ المسألة»، تجدها هنا.")+'</p></li>';
   document.querySelectorAll('[data-size]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.size===(+get('size',1)||1)))})}
 function inst(done){
@@ -50,7 +50,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('DOMContentLoaded',function(){
   bar();reading();inst();
   var n=document.createElement('nav');n.className='tabs';n.setAttribute('aria-label',EN?'App':'التطبيق');
-  n.innerHTML=[['',EN?'Home':'الرئيسية'],['taht-al-raghwa/map/',EN?'Map':'الخارطة'],['reading/',EN?'My reading':'قراءتي'],['about/',EN?'Author':'الكاتب']].map(function(t){var u=HOME+t[0];return'<a href="'+u+'"'+(location.href.split(/[?#]/)[0]===u?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join('');
+  n.innerHTML=[['',EN?'Home':'الرئيسية'],['#projects',EN?'Projects':'المشاريع'],['reading/',EN?'My reading':'قراءتي'],['about/',EN?'Author':'الكاتب']].map(function(t){var u=HOME+t[0];return'<a href="'+u+'"'+(location.href.split(/[?#]/)[0]===u?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join('');
   document.body.append(n)});
 addEventListener('pageshow',reading);
 })();
