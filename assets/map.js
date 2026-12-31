@@ -52,7 +52,7 @@ function card(up,ex){
   else{h+='<p class="k i">'+esc(z.t)+'</p>';var q=e[K%(e.length||1)];if(q)h+='<h3>'+esc(q.t)+'</h3>'+story(q);h+=wr(z)}
   h+='<div class="nav">'+(k>=0?'<button data-next>'+(k===p.ids.length-1?L.first:L.next)+'</button>':'')
     +(!FULL&&e.length>1?'<button data-k>'+L.more+'</button>':'')
-    +(FULL?sv(S)+'<button data-copy="'+S+'">'+L.copy+'</button><button data-tree>'+L.tree+'</button>':'<a href="'+MAPURL+'#'+S+'">'+(z.c&&z.c.length?L.br:L.at)+'</a>')+'</div>';
+    +(l.v?'<a href="'+(FULL?'':MAPURL)+'#'+l.v[1]+'">'+esc(l.v[0])+'</a>':'')+(FULL?sv(S)+'<button data-copy="'+S+'">'+L.copy+'</button><button data-tree>'+L.tree+'</button>':'<a href="'+MAPURL+'#'+S+'">'+(z.c&&z.c.length?L.br:L.at)+'</a>')+'</div>';
   c.innerHTML=h;c.scrollTop=0;now(z.L);
   if(ex){var d=c.querySelector('[data-e="'+ex+'"]');if(d)d.open=true}
   if(up&&innerWidth<=800){c.classList.add('up');if(up===1)c.querySelector('.x').focus({preventScroll:true})}}
@@ -64,7 +64,7 @@ $('#pil').innerHTML=M.pillars.map(function(t,i){return'<button data-p="'+i+'" ar
 function tree(){
   $('#tree').innerHTML=M.layers.map(function(l){return'<section id="t-'+l.id+'" data-l="'+l.id+'"><div class="hd"><p>'+esc(l.o)+'</p><h2>'+esc(l.t)+'</h2><p>'+esc(l.q)+'</p></div>'
     +l.z.map(function(z){return z.c?'<details class="zq" id="t-'+z.id+'"><summary><span>'+esc(z.t)+'</span> <small>'+esc(z.n)+(/[?]$/.test(z.n)?' · ':L.c)+L.p+ar(z.p)+'</small></summary>'+gr(z)+wr(z)+br(z.c)+exs(z)+'<div class="nav">'+sv(z.id)+'<button data-copy="'+z.id+'">'+L.copyq+'</button><button data-net="'+z.id+'">'+L.net+'</button></div></details>':'<div class="zq off" id="t-'+z.id+'">'+esc(z.t)+'</div>'}).join('')
-    +(l.nx?'<p class="nx">'+L.nx+esc(l.nx)+'</p>':'')+'</section>'}).join('')
+    +(l.v?'<p class="nx"><a href="#'+l.v[1]+'">'+esc(l.v[0])+'</a></p>':'')+(l.nx?'<p class="nx">'+L.nx+esc(l.nx)+'</p>':'')+'</section>'}).join('')
     +'<section><div class="hd"><h2>'+L.one+'</h2></div>'+M.pillars.map(function(p){return'<details class="pp"><summary>'+esc(p.st?p.t2:p.t)+'</summary>'+(p.i?'<p>'+esc(p.i)+'</p>':'')+'<ol>'+p.ids.map(function(id,i){var s=p.st&&p.st[i];return'<li><a href="#'+id+'">'+esc(M.layers[Z[id].L].t)+': '+esc(s?s.n:Z[id].t)+'</a>'+(s?'<p>'+tx(s.t)+' <span class="muted">'+L.p+ar(s.p)+'</span></p>':'')+'</li>'}).join('')+'</ol></details>'}).join('')+'</section>'}
 function now(i){var n=$('#now');if(n)n.textContent=M.layers[i].t}
 function show(v){VIEW=v;store('v',v);$('#netv').hidden=v!=='net';$('#tree').hidden=v!=='tree';$('#oc').hidden=v!=='tree';
